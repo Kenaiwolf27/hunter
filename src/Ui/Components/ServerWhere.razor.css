@@ -1,4 +1,0 @@
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.dot.short { background: var(--dist-short); }
-.dot.medium { background: var(--dist-mid); }
-.dot.long { background: var(--dist-long); }

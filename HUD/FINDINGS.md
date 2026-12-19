@@ -35,3 +35,28 @@
 - Stav posunutých entít (comp@ != 0x1050) — zatiaľ "?"  
 - Score/trophy offset — hľadať v +0x1400..+0x1F00  
 - Mapa stavov — doplniť z MOV EDX,imm pred CALL FUN_0065a170
+
+## OVERENÉ (Ghidra, trvalé)  
+- FUN_0065a170 = SetState: *(entity+0x1288)+8 = stav; 0xB=harvest, 0xE, 0xF špeciálne  
+- FUN_0065b8f0 = reset/despawn entity; EDI=ECX=entity base; entita ≥0x1EB0 bajtov  
+- FUN_0066f690 iteruje entity vector: param_1+0x2C=begin, +0x30=end (manager)  
+- FUN_00674ee0 iteruje zoznam manažérov: param_1+0x30/+0x34  
+- DAT_0138e608 = statický objekt (nie pointer); +0x58/+0x5C = deque iterátory (hráč/session, NIE zvieratá)  
+- DAT_0138e604 = objekt vtable 0x00F77644 (texture/resource, NIE entity mgr)  
+  
+## MŔTVE CESTY (neoverovať znova)  
+- findptr na entity base +0,+4,+8,+0x10,+0x20 → 0 zásahov (POZOR: kód neverifikovaný, najprv findptr 0x00F58E14)  
+- entity+0x1288 → kontajner komponentov (CAnimalGroupChase atď.), NIE state objekt; +8 = pointer  
+- entity+0x128C → CAnimalLookAtComponent  
+- +0x0CDC = konštanta 3 vo všetkých stavoch  
+- +0x0D28 funguje len štandardný layout (comp@0x1050); posunuté entity = "?"  
+- DAT_0138dffc → 0x00DDBC04 = kód/thunky, nie objekt  
+- 0x277EF798 (deque elem) = matica+pozícia hráča, nie zvierací list  
+- Kennel entity na (0,1) = vynulovaná pozícia, nie despawn  
+  
+## OTVORENÉ  
+- Entity list zvierat: ak findptr verifikovaný a stále 0 → handle/ID → len Ghidra  
+- Stav posunutých entít (comp@ != 0x1050)  
+- Score/trophy: hľadať v entity+0x1400..+0x1F00  
+- Mapa stavov: MOV EDX,imm pred CALL FUN_0065a170 (51 call sites)  
+- VTABLE_ANIMAL konštanta vs reálny vtable 0x00F58E14 — overiť
